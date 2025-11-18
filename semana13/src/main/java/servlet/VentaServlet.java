@@ -163,6 +163,8 @@ public class VentaServlet extends HttpServlet {
         }
 
         Producto p = productoDAO.buscarPorId(idProducto);
+        //ejemplo cambio 
+        
         if (p == null) {
             req.setAttribute("error", "Producto no encontrado en la base de datos.");
             return;
