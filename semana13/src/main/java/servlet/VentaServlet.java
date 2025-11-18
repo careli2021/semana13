@@ -122,8 +122,11 @@ public class VentaServlet extends HttpServlet {
             req.setAttribute("error", "Ingrese un RUC para buscar.");
             return;
         }
+        
+        
         System.out.println("===========================================");
        System.out.println(ruc);
+       
         Cliente cli = clienteDAO.buscarPorRuc(ruc);
 
         if (cli == null) {

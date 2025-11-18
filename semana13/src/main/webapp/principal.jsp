@@ -186,6 +186,13 @@
                 Grabar Venta
             </button>
         </div>
+        
+        <div class="text-end">
+            <button type="submit" class="btn btn-success btn-lg"
+                    name="accion" value="grabarVenta">
+                Grabar Venta
+            </button>
+        </div>
 
     </form>
 </div>
@@ -246,15 +253,32 @@
 <!-- JS PARA TOMAR EL PRODUCTO DEL MODAL -->
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-    const botones = document.querySelectorAll(".btn-seleccionar-producto");
 
-    botones.forEach(btn => {
-        btn.addEventListener("click", function () {
-            const id = this.getAttribute("data-id");
-            const nombre = this.getAttribute("data-nombre");
-            const precio = this.getAttribute("data-precio");
-            const stock = this.getAttribute("data-stock");
+    // Delegamos el click para todos los botones "Seleccionar"
+    const tabla = document.querySelector("#modalProductos");
+    
+    tabla.addEventListener("click", function (e) {
+        const btn = e.target;
+        
+        // Verificamos que se haya hecho click en un botón con la clase correcta
+        if (btn.classList.contains("btn-seleccionar-producto")) {
+            const id = btn.getAttribute("data-id");
+            const nombre = btn.getAttribute("data-nombre");
+            const precio = btn.getAttribute("data-precio");
+            const stock = btn.getAttribute("data-stock");
 
+            // Asignamos a los inputs del formulario principal
             document.getElementById("idProducto").value = id;
             document.getElementById("nombreProducto").value = nombre;
             document.getElementById("precioProducto").value = precio;
+            document.getElementById("stockProducto").value = stock;
+
+            // Ocultar el modal después de seleccionar (opcional)
+            const modalElement = document.getElementById("modalProductos");
+            const modalInstance = bootstrap.Modal.getInstance(modalElement);
+            modalInstance.hide();
+        }
+    });
+
+});
+</script>

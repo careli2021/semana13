@@ -17,8 +17,40 @@ public class ProductoDAOImpl implements ProductoDAO{
     Connection cn = SqlServerConexion.getConexion();
 	@Override
 	public Producto buscarPorId(int id) {
-		// TODO Auto-generated method stub
-		return null;
+		Producto p = null;
+	    Connection cn = null;
+	    PreparedStatement psm = null;
+	    ResultSet rs = null;
+
+	    try {
+	        cn = SqlServerConexion.getConexion();
+	        String sql = "SELECT * FROM Producto WHERE idProducto = ?";
+	        psm = cn.prepareStatement(sql);
+	        psm.setInt(1, id);
+
+	        rs = psm.executeQuery();
+
+	        if (rs.next()) {
+	            p = new Producto();
+	            p.setIdProducto(rs.getInt("idProducto"));
+	            p.setNombre(rs.getString("nombre"));
+	            p.setPrecio(rs.getDouble("precio"));
+	            p.setStock(rs.getInt("stock"));
+	        }
+
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    } finally {
+	        try {
+	            if (rs != null) rs.close();
+	            if (psm != null) psm.close();
+	            if (cn != null) cn.close();
+	        } catch (Exception e) {
+	            e.printStackTrace();
+	        }
+	    }
+
+	    return p; // retorna null si no existe
 	}
 
 	@Override
