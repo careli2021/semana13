@@ -3,6 +3,7 @@ package servlet;
 import entidades.Cliente;
 import entidades.DetalleVenta;
 import entidades.Producto;
+import entidades.Rp_venta_mes;
 import entidades.Venta;
 import interfaces.ClienteDAO;
 import interfaces.ProductoDAO;
@@ -109,6 +110,27 @@ public class VentaServlet extends HttpServlet {
         // Lista de productos para el modal
         req.setAttribute("listaProductos", productoDAO.listarProducto());
 
+        VentaDAOImpl objdao = new VentaDAOImpl();
+        List<Rp_venta_mes> objdata = objdao.Listar_rp_venta_mes(2025, 11);
+        
+        
+        
+       List<Cliente> data1 = new ArrayList<>();
+        
+       Cliente objcli = new Cliente();
+       objcli.setIdCliente(1);
+       objcli.setRuc("101010101012");
+       objcli.setRazonSocial("Carlos cueto");
+       
+       data1.add(objcli);
+       Cliente objcli2 = new Cliente();
+       objcli2.setIdCliente(2);
+       objcli2.setRuc("20202020202");
+       objcli2.setRazonSocial("Manuel Prada");
+       
+       data1.add(objcli2); 
+        
+        req.setAttribute("maria",objdata);
         // Redirigir siempre a venta.jsp
         req.getRequestDispatcher("principal.jsp").forward(req, resp);
     }
@@ -117,18 +139,13 @@ public class VentaServlet extends HttpServlet {
 
     private void buscarCliente(HttpServletRequest req, HttpSession sesion) {
         String ruc = req.getParameter("ruc");
-
         if (ruc == null || ruc.trim().isEmpty()) {
             req.setAttribute("error", "Ingrese un RUC para buscar.");
             return;
         }
-        
-        
         System.out.println("===========================================");
        System.out.println(ruc);
-       
         Cliente cli = clienteDAO.buscarPorRuc(ruc);
-
         if (cli == null) {
             req.setAttribute("error", "Cliente no encontrado. Debe estar registrado en la BD.");
         } else {
@@ -136,6 +153,13 @@ public class VentaServlet extends HttpServlet {
             sesion.setAttribute("clienteActual", cli);
             req.setAttribute("cliente", cli);
         }
+        String bol = req.getParameter("tipoComprobante");
+        String nroven = ventaDAO.ultimonumventa(bol);
+        Venta ven = new Venta();
+        ven.setTipoComprobante(bol);
+        ven.setNumero(nroven);
+        req.setAttribute("venta", ven);
+        
     }
 
     private void agregarDetalle(HttpServletRequest req, List<DetalleVenta> carrito, HttpSession sesion) {

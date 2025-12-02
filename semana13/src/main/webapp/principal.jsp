@@ -6,13 +6,49 @@
     <meta charset="UTF-8">
     <title>Registro de Venta</title>
 
-    <!-- BOOTSTRAP -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AdminLTE & Bootstrap 4 -->
+    <link rel="stylesheet" href="<c:url value='/plugins/fontawesome-free/css/all.min.css'/>">
+    <link rel="stylesheet" href="<c:url value='/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css'/>">
+    <link rel="stylesheet" href="<c:url value='/plugins/datatables-responsive/css/responsive.bootstrap4.min.css'/>">
+    <link rel="stylesheet" href="<c:url value='/plugins/datatables-buttons/css/buttons.bootstrap4.min.css'/>">
+    <link rel="stylesheet" href="<c:url value='/dist/css/adminlte.min.css'/>">
 </head>
-<body class="bg-light">
+
+<body class="hold-transition sidebar-mini">
+
+
+ <p> ---------------------------------- </p>
+     <table id="example2"  class="table table-bordered table-hover">
+                    <thead class="table-blue">
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Venta</th>
+                                              
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <c:forEach var="p" items="${maria}">
+                        <tr>
+                            <td>${p.producto}</td>
+                            <td>${p.cantidad}</td>
+                            <td>${p.venta}</td>
+                            
+                           
+                        </tr>
+                    </c:forEach>
+                    </tbody>
+       </table>
+     
+     
 
 <div class="container mt-4 mb-5">
+
+
+
+
+
+
 
     <h2 class="text-center mb-4">Registro de Venta</h2>
 
@@ -247,11 +283,37 @@
                         data-bs-dismiss="modal">Cerrar</button>
             </div>
         </div>
+        
+        
     </div>
+    
+    
 </div>
+    <!-- jQuery -->
+<script src="<c:url value='/plugins/jquery/jquery.min.js'/>"></script>
+<!-- Bootstrap 4 -->
+<script src="<c:url value='/plugins/bootstrap/js/bootstrap.bundle.min.js'/>"></script>
 
-<!-- JS PARA TOMAR EL PRODUCTO DEL MODAL -->
-<script>
+<!-- DataTables & plugins -->
+<script src="<c:url value='/plugins/datatables/jquery.dataTables.min.js'/>"></script>
+<script src="<c:url value='/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js'/>"></script>
+<script src="<c:url value='/plugins/datatables-responsive/js/dataTables.responsive.min.js'/>"></script>
+<script src="<c:url value='/plugins/datatables-responsive/js/responsive.bootstrap4.min.js'/>"></script>
+<script src="<c:url value='/plugins/datatables-buttons/js/dataTables.buttons.min.js'/>"></script>
+<script src="<c:url value='/plugins/datatables-buttons/js/buttons.bootstrap4.min.js'/>"></script>
+<script src="<c:url value='/plugins/jszip/jszip.min.js'/>"></script>
+<script src="<c:url value='/plugins/pdfmake/pdfmake.min.js'/>"></script>
+<script src="<c:url value='/plugins/pdfmake/vfs_fonts.js'/>"></script>
+<script src="<c:url value='/plugins/datatables-buttons/js/buttons.html5.min.js'/>"></script>
+<script src="<c:url value='/plugins/datatables-buttons/js/buttons.print.min.js'/>"></script>
+<script src="<c:url value='/plugins/datatables-buttons/js/buttons.colVis.min.js'/>"></script>
+
+<!-- AdminLTE App -->
+<script src="<c:url value='/dist/js/adminlte.min.js'/>"></script>
+
+
+   
+   <script>
 document.addEventListener("DOMContentLoaded", function () {
 
     // Delegamos el click para todos los botones "Seleccionar"
@@ -282,3 +344,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
+
+<script>
+  $(function () {
+    $("#example1").DataTable({
+      "responsive": true, "lengthChange": false, "autoWidth": false,
+      "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
+    }).buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)');
+    $('#example2').DataTable({
+      "paging": true,
+      "lengthChange": false,
+      "searching": false,
+      "ordering": true,
+      "info": true,
+      "autoWidth": false,
+      "responsive": true,
+    });
+  });
+</script>
+
+
+
+   
+   
+   </body>  
+   
+   </html>
+   
+   

@@ -1,15 +1,22 @@
 package modelo;
 
 import conexion.SqlServerConexion;
+import entidades.Venta;
 import entidades.DetalleVenta;
+import entidades.Producto;
+import entidades.Rp_venta_mes;
 import entidades.Venta;
 import interfaces.VentaDAO;
 
 import java.sql.*;
+import java.util.ArrayList;
 import java.util.List;
 
 public class VentaDAOImpl implements VentaDAO {
-
+	private Connection cn;
+	 public VentaDAOImpl() {
+	        cn = SqlServerConexion.getConexion();
+	    }
     @Override
     public int registrar(Venta v) {
         int idVentaGenerado = 0;
@@ -25,9 +32,12 @@ public class VentaDAOImpl implements VentaDAO {
             cn.setAutoCommit(false); // ⚠ Iniciar transacción
 
             // 2. Insertar la cabecera de la venta
-            String sqlVenta = "INSERT INTO Venta (idCliente, fecha, tipoComprobante, serie, numero, total) "
-                    + "VALUES (?, GETDATE(), ?, ?, ?, ?)";
+            String sqlVenta = "INSERT INTO Venta (idcliente, fecha, tipoComprobante, serie, numero, total) "
+                    + "VALUES (?,GETDATE(), ?, ?, ?, ?)";
 
+            System.out.println("====================================");
+            System.out.println(sqlVenta);
+            
             psVenta = cn.prepareStatement(sqlVenta, Statement.RETURN_GENERATED_KEYS);
 
             psVenta.setInt(1, v.getCliente().getIdCliente());
@@ -85,4 +95,91 @@ public class VentaDAOImpl implements VentaDAO {
 
         return idVentaGenerado;
     }
+
+	public String ultimonumventa(String doc) {
+		 Venta ven = null;
+	      System.out.println("======estoy en buscaultventa======================");
+	      System.out.println(doc);
+	      
+	        String sql = "select right('000000' + cast( cast(max(numero) as int) + 1 as varchar(6) ), 6) as siguienteNumero "
+	                   + "from venta where tipoComprobante = ?";
+
+	        try (PreparedStatement ps = cn.prepareStatement(sql)) {
+
+	            ps.setString(1, doc);
+
+	            System.out.println("======estoy en buscarruc===2==================");
+	            System.out.println(sql);
+	            
+	            ResultSet rs = ps.executeQuery();
+	            System.out.println("======estoy en buscarruc======3===============");
+	            System.out.println(doc);
+	            
+	            if (rs.next()) {
+	                ven = new Venta();
+	                ven.setNumero(rs.getString("siguienteNumero"));
+	                System.out.println("======estoy en buscarruc=====4================");
+	                System.out.println(doc);
+	                
+	            }
+
+	            rs.close();
+
+	        } catch (Exception e) {
+	            e.printStackTrace();
+	        }
+
+	        return ven.getNumero();
+	}
+	@Override
+	public List<Rp_venta_mes> Listar_rp_venta_mes(int anno, int mes) {
+	    List<Rp_venta_mes> lista = new ArrayList<>();
+	    Connection cn = null;
+	    PreparedStatement psm = null;
+	    ResultSet rs = null;
+
+	    try {
+	        cn = SqlServerConexion.getConexion();
+	        
+	        // Llamada correcta al procedimiento
+	        String sql = "{ call rp_venta(?, ?) }";
+	        psm = cn.prepareCall(sql);
+	        
+	        // Parámetros
+	        psm.setInt(1, anno);
+	        psm.setInt(2, mes);
+
+	        // Ejecutar
+	        rs = psm.executeQuery();
+
+	        while (rs.next()) {
+
+	            Rp_venta_mes ventames = new Rp_venta_mes();
+
+	            ventames.setProducto(rs.getString("producto"));
+	            ventames.setCantidad(rs.getInt("cantidad"));
+	            ventames.setVenta(rs.getDouble("venta"));
+	            ventames.setCantidadVentas(rs.getInt("cantidad_ventas"));
+	            ventames.setPrecio(rs.getDouble("precio"));
+	            ventames.setStock(rs.getInt("stock"));
+
+	            lista.add(ventames);
+	        }
+
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    } finally {
+	        try {
+	            if (rs != null) rs.close();
+	            if (psm != null) psm.close();
+	            if (cn != null) cn.close();
+	        } catch (Exception e) {
+	            e.printStackTrace();
+	        }
+	    }
+
+	    return lista;
+	}
+
+
 }

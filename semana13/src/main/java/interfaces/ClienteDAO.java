@@ -18,4 +18,5 @@ public interface ClienteDAO {
 	public int eliminarCliente(int id );  // eliminarProducto(2);  esto retorna  1
 	
 	
+	
 }

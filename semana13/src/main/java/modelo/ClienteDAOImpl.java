@@ -24,11 +24,12 @@ public class ClienteDAOImpl implements ClienteDAO {
       System.out.println(ruc);
       
         String sql = "SELECT idCliente, ruc, razonSocial, direccion, telefono "
-                   + "FROM Cliente WHERE ruc = ?";
+                   + "FROM Cliente WHERE ruc = ? or razonSocial like ? ";
 
         try (PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setString(1, ruc);
+            ps.setString(2, "%" +ruc+ "%");
 
             System.out.println("======estoy en buscarruc===2==================");
             System.out.println(sql);
